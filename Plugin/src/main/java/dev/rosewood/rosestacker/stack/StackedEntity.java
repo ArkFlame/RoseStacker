@@ -718,6 +718,10 @@ public class StackedEntity extends Stack<EntityStackSettings> implements Compara
             } else {
                 this.dropStackLoot(new ArrayList<>(event.getDrops()), experience);
                 event.getDrops().clear();
+                // The stack's experience (one entry per killed entity) is dropped by the stack drop task, so the
+                // vanilla event must not also carry the single-entity experience
+                if (SettingKey.ENTITY_DROP_ACCURATE_EXP.get())
+                    event.setDroppedExp(0);
             }
 
             // Make sure it doesn't split

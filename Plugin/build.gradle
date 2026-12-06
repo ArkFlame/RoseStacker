@@ -50,6 +50,7 @@ dependencies {
     // Tests
     testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "io.papermc.paper:paper-api:${paperVersion}.build.+"
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // Dependencies that will be shaded into the jar

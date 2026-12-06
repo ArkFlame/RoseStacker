@@ -31,8 +31,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Wither;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.loot.LootContext;
-import org.bukkit.loot.Lootable;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
@@ -55,19 +53,7 @@ public final class EntityUtils {
      * @return The loot
      */
     public static Collection<ItemStack> getEntityLoot(LivingEntity entity, Player killer, Location lootedLocation) {
-        if (entity instanceof Lootable lootable) {
-            if (lootable.getLootTable() == null)
-                return Set.of();
-
-            LootContext lootContext = new LootContext.Builder(lootedLocation)
-                    .lootedEntity(entity)
-                    .killer(killer)
-                    .build();
-
-            return lootable.getLootTable().populateLoot(RANDOM, lootContext);
-        }
-
-        return Set.of();
+        return EntityLoot.populate(entity, killer, lootedLocation, null, RANDOM);
     }
 
     /**
@@ -80,20 +66,7 @@ public final class EntityUtils {
      * @return The loot
      */
     public static Collection<ItemStack> getEntityLoot(LivingEntity entity, Player killer, Location lootedLocation, int lootingModifier) {
-        if (entity instanceof Lootable lootable) {
-            if (lootable.getLootTable() == null)
-                return Set.of();
-
-            LootContext lootContext = new LootContext.Builder(lootedLocation)
-                    .lootedEntity(entity)
-                    .killer(killer)
-                    .lootingModifier(lootingModifier)
-                    .build();
-
-            return lootable.getLootTable().populateLoot(RANDOM, lootContext);
-        }
-
-        return Set.of();
+        return EntityLoot.populate(entity, killer, lootedLocation, lootingModifier, RANDOM);
     }
 
     /**
