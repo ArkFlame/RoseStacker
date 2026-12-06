@@ -29,6 +29,7 @@ import dev.rosewood.rosestacker.utils.EntityUtils;
 import dev.rosewood.rosestacker.utils.Folia;
 import dev.rosewood.rosestacker.utils.ItemUtils;
 import dev.rosewood.rosestacker.utils.PersistentDataUtils;
+import dev.rosewood.rosestacker.utils.StackExperience;
 import dev.rosewood.rosestacker.utils.StackerUtils;
 import dev.rosewood.rosestacker.utils.ThreadUtils;
 import java.util.ArrayList;
@@ -494,9 +495,9 @@ public class StackedEntity extends Stack<EntityStackSettings> implements Compara
                     entityItems = new ArrayList<>();
                 } else {
                     if (lootingModifier != null) {
-                        entityItems = new ArrayList<>(EntityUtils.getEntityLoot(entity, killer, location, lootingModifier));
+                        entityItems = new ArrayList<>(StackExperience.lootOrEmpty(() -> EntityUtils.getEntityLoot(entity, killer, location, lootingModifier)));
                     } else {
-                        entityItems = new ArrayList<>(EntityUtils.getEntityLoot(entity, killer, location));
+                        entityItems = new ArrayList<>(StackExperience.lootOrEmpty(() -> EntityUtils.getEntityLoot(entity, killer, location)));
                     }
                 }
 
@@ -731,9 +732,9 @@ public class StackedEntity extends Stack<EntityStackSettings> implements Compara
                 ((SulfurCube) this.entity).setSize(1);
         } else if (SettingKey.ENTITY_DROP_ACCURATE_EXP.get()) {
             if (event == null) {
-                EntitySpawnUtil.spawn(this.entity.getLocation(), ExperienceOrb.class, x -> x.setExperience(experience));
+                EntitySpawnUtil.spawn(this.entity.getLocation(), ExperienceOrb.class, x -> x.setExperience(StackExperience.forEntireStack(experience, amount)));
             } else {
-                event.setDroppedExp(experience * amount);
+                event.setDroppedExp(StackExperience.forEntireStack(experience, amount));
             }
         }
 
@@ -775,9 +776,9 @@ public class StackedEntity extends Stack<EntityStackSettings> implements Compara
             }
         } else if (SettingKey.ENTITY_DROP_ACCURATE_EXP.get()) {
             if (event == null) {
-                EntitySpawnUtil.spawn(this.entity.getLocation(), ExperienceOrb.class, x -> x.setExperience(EntityUtils.getApproximateExperience(this.entity)));
+                EntitySpawnUtil.spawn(this.entity.getLocation(), ExperienceOrb.class, x -> x.setExperience(StackExperience.forPartialStack(EntityUtils.getApproximateExperience(this.entity), amount)));
             } else {
-                event.setDroppedExp(event.getDroppedExp() * (killedEntities.size() + 1));
+                event.setDroppedExp(StackExperience.forPartialStack(event.getDroppedExp(), killedEntities.size() + 1));
             }
         }
 
